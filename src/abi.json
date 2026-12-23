@@ -1,0 +1,959 @@
+{
+ "_generated": "tools/bindings_abi.py; do not edit",
+ "release_url": "https://github.com/QudsLab/NextSSL/releases/download/tinyssl-v0.0.3",
+ "signatures": {
+  "abi_version": [],
+  "aead_open": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "aead_seal": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "aeadnsec_nsec_len": [
+   "S",
+   "S",
+   "PZ"
+  ],
+  "aeadnsec_open": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "I",
+   "O",
+   "O"
+  ],
+  "aeadnsec_seal": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "algorithm_info_json": [
+   "S",
+   "O"
+  ],
+  "algorithms_json": [
+   "S",
+   "O"
+  ],
+  "blockcipher_decrypt": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "O"
+  ],
+  "blockcipher_encrypt": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "O"
+  ],
+  "blockmode_decrypt": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "blockmode_encrypt": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "buf_alloc": [
+   "Z"
+  ],
+  "buf_free": [
+   "PTR",
+   "Z"
+  ],
+  "checksum": [
+   "S",
+   "S",
+   "I",
+   "O"
+  ],
+  "ctx_final": [
+   "U64",
+   "Z",
+   "O"
+  ],
+  "ctx_free": [
+   "U64"
+  ],
+  "ctx_update": [
+   "U64",
+   "I"
+  ],
+  "ctx_verify": [
+   "U64",
+   "I"
+  ],
+  "decode_with": [
+   "S",
+   "S",
+   "I",
+   "O"
+  ],
+  "drbg_free": [
+   "U64"
+  ],
+  "drbg_generate": [
+   "U64",
+   "I",
+   "Z",
+   "O"
+  ],
+  "drbg_new": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "P64"
+  ],
+  "drbg_reseed": [
+   "U64",
+   "I",
+   "I"
+  ],
+  "encode_with": [
+   "S",
+   "S",
+   "I",
+   "O"
+  ],
+  "error_message": [
+   "I32"
+  ],
+  "hash_start": [
+   "S",
+   "S",
+   "P64"
+  ],
+  "hash_with": [
+   "S",
+   "S",
+   "I",
+   "O"
+  ],
+  "kdf": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "Z",
+   "O"
+  ],
+  "kem_decaps": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "O"
+  ],
+  "kem_encaps": [
+   "S",
+   "S",
+   "I",
+   "O",
+   "O"
+  ],
+  "kem_keygen": [
+   "S",
+   "S",
+   "O",
+   "O"
+  ],
+  "kex_agree": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "O"
+  ],
+  "kex_keygen": [
+   "S",
+   "S",
+   "O",
+   "O"
+  ],
+  "key_export": [
+   "S",
+   "U32",
+   "I",
+   "U32",
+   "O"
+  ],
+  "key_import": [
+   "I",
+   "U32",
+   "O",
+   "O"
+  ],
+  "mac": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "Z",
+   "O"
+  ],
+  "mac_start": [
+   "S",
+   "S",
+   "I",
+   "Z",
+   "P64"
+  ],
+  "mac_verify": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I"
+  ],
+  "mode_decrypt": [
+   "S",
+   "S",
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "mode_encrypt": [
+   "S",
+   "S",
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "pow_solve": [
+   "S",
+   "S",
+   "I",
+   "U32",
+   "U64",
+   "O"
+  ],
+  "pow_verify": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "U32"
+  ],
+  "pwhash": [
+   "S",
+   "S",
+   "I",
+   "O"
+  ],
+  "pwhash_derive": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "Z",
+   "O"
+  ],
+  "pwhash_salted": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "O"
+  ],
+  "pwhash_verify": [
+   "S",
+   "S",
+   "I",
+   "I"
+  ],
+  "rng_fill": [
+   "S",
+   "S",
+   "Z",
+   "O"
+  ],
+  "root_aead_open": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_aead_seal": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_aeadnsec_nsec_len": [
+   "S",
+   "S",
+   "PZ"
+  ],
+  "root_aeadnsec_open": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "I",
+   "O",
+   "O"
+  ],
+  "root_aeadnsec_seal": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_blockcipher_decrypt": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_blockcipher_encrypt": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_blockmode_decrypt": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_blockmode_encrypt": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_checksum": [
+   "S",
+   "S",
+   "I",
+   "O"
+  ],
+  "root_decode_with": [
+   "S",
+   "S",
+   "I",
+   "O"
+  ],
+  "root_drbg_new": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "P64"
+  ],
+  "root_encode_with": [
+   "S",
+   "S",
+   "I",
+   "O"
+  ],
+  "root_h2c_encode": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_h2c_hash": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_hash_start": [
+   "S",
+   "S",
+   "P64"
+  ],
+  "root_hash_with": [
+   "S",
+   "S",
+   "I",
+   "O"
+  ],
+  "root_he_decrypt": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_he_encrypt": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_he_eval": [
+   "S",
+   "S",
+   "S",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_he_keygen": [
+   "S",
+   "S",
+   "I",
+   "O",
+   "O",
+   "O"
+  ],
+  "root_kdf": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "Z",
+   "O"
+  ],
+  "root_kem_decaps": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_kem_encaps": [
+   "S",
+   "S",
+   "I",
+   "O",
+   "O"
+  ],
+  "root_kem_keygen": [
+   "S",
+   "S",
+   "O",
+   "O"
+  ],
+  "root_kex_agree": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_kex_keygen": [
+   "S",
+   "S",
+   "O",
+   "O"
+  ],
+  "root_key_export": [
+   "S",
+   "U32",
+   "I",
+   "U32",
+   "O"
+  ],
+  "root_key_import": [
+   "I",
+   "U32",
+   "O",
+   "O"
+  ],
+  "root_mac": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "Z",
+   "O"
+  ],
+  "root_mac_start": [
+   "S",
+   "S",
+   "I",
+   "Z",
+   "P64"
+  ],
+  "root_mac_verify": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I"
+  ],
+  "root_mode_decrypt": [
+   "S",
+   "S",
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_mode_encrypt": [
+   "S",
+   "S",
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_oprf_blind": [
+   "S",
+   "S",
+   "I",
+   "O",
+   "O"
+  ],
+  "root_oprf_evaluate": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "O",
+   "O"
+  ],
+  "root_oprf_finalize": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_oprf_keygen": [
+   "S",
+   "S",
+   "O",
+   "O"
+  ],
+  "root_pake_free": [
+   "U64"
+  ],
+  "root_pake_start": [
+   "S",
+   "S",
+   "U32",
+   "I",
+   "I",
+   "P64",
+   "O"
+  ],
+  "root_pake_step": [
+   "U64",
+   "I",
+   "O",
+   "O",
+   "P32"
+  ],
+  "root_pke_decrypt": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_pke_encrypt": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_pke_keygen": [
+   "S",
+   "S",
+   "O",
+   "O"
+  ],
+  "root_pow_solve": [
+   "S",
+   "S",
+   "I",
+   "U32",
+   "U64",
+   "O"
+  ],
+  "root_pow_verify": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "U32"
+  ],
+  "root_prng": [
+   "S",
+   "S",
+   "I",
+   "Z",
+   "O"
+  ],
+  "root_pwhash": [
+   "S",
+   "S",
+   "I",
+   "O"
+  ],
+  "root_pwhash_derive": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "Z",
+   "O"
+  ],
+  "root_pwhash_salted": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_pwhash_verify": [
+   "S",
+   "S",
+   "I",
+   "I"
+  ],
+  "root_rng_fill": [
+   "S",
+   "S",
+   "Z",
+   "O"
+  ],
+  "root_sign_detached": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_sign_keygen": [
+   "S",
+   "S",
+   "O",
+   "O"
+  ],
+  "root_signer_new": [
+   "S",
+   "S",
+   "I",
+   "P64"
+  ],
+  "root_stateful_keygen": [
+   "S",
+   "S",
+   "O",
+   "O"
+  ],
+  "root_stateful_remaining": [
+   "S",
+   "S",
+   "I",
+   "P64",
+   "P64"
+  ],
+  "root_stateful_sign": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "O",
+   "O"
+  ],
+  "root_stateful_sign_sealed": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "O",
+   "P64"
+  ],
+  "root_stateful_verify": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I"
+  ],
+  "root_stream_apply": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_threshold_combine": [
+   "S",
+   "S",
+   "I",
+   "O"
+  ],
+  "root_threshold_free": [
+   "U64"
+  ],
+  "root_threshold_split": [
+   "S",
+   "S",
+   "I",
+   "Z",
+   "Z",
+   "O"
+  ],
+  "root_threshold_start": [
+   "S",
+   "S",
+   "U32",
+   "U16",
+   "U16",
+   "U16",
+   "I",
+   "P64",
+   "O"
+  ],
+  "root_threshold_step": [
+   "U64",
+   "I",
+   "O",
+   "O",
+   "P32"
+  ],
+  "root_vdf_eval": [
+   "S",
+   "S",
+   "I",
+   "U64",
+   "O",
+   "O"
+  ],
+  "root_vdf_verify": [
+   "S",
+   "S",
+   "I",
+   "U64",
+   "I",
+   "I"
+  ],
+  "root_verify_detached": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "I"
+  ],
+  "root_xof": [
+   "S",
+   "S",
+   "I",
+   "Z",
+   "O"
+  ],
+  "root_xof_start": [
+   "S",
+   "S",
+   "P64"
+  ],
+  "root_zk_prove": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "root_zk_setup": [
+   "S",
+   "S",
+   "I",
+   "O"
+  ],
+  "root_zk_verify": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I"
+  ],
+  "sign_detached": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "sign_keygen": [
+   "S",
+   "S",
+   "O",
+   "O"
+  ],
+  "signer_free": [
+   "U64"
+  ],
+  "signer_new": [
+   "S",
+   "S",
+   "I",
+   "P64"
+  ],
+  "signer_sign": [
+   "U64",
+   "I",
+   "I",
+   "O"
+  ],
+  "stream_apply": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "O"
+  ],
+  "tls_accept": [
+   "U64",
+   "P64"
+  ],
+  "tls_client_config_new": [
+   "S",
+   "I",
+   "P64"
+  ],
+  "tls_close": [
+   "U64"
+  ],
+  "tls_config_free": [
+   "U64"
+  ],
+  "tls_connect": [
+   "U64",
+   "S",
+   "P64"
+  ],
+  "tls_free": [
+   "U64"
+  ],
+  "tls_info_json": [
+   "U64",
+   "O"
+  ],
+  "tls_pull": [
+   "U64",
+   "O"
+  ],
+  "tls_push": [
+   "U64",
+   "I",
+   "PZ"
+  ],
+  "tls_read": [
+   "U64",
+   "O"
+  ],
+  "tls_server_config_new": [
+   "S",
+   "I",
+   "I",
+   "P64"
+  ],
+  "tls_state": [
+   "U64",
+   "P32"
+  ],
+  "tls_write": [
+   "U64",
+   "I",
+   "PZ"
+  ],
+  "verify_detached": [
+   "S",
+   "S",
+   "I",
+   "I",
+   "I",
+   "I"
+  ],
+  "xof": [
+   "S",
+   "S",
+   "I",
+   "Z",
+   "O"
+  ],
+  "xof_start": [
+   "S",
+   "S",
+   "P64"
+  ]
+ },
+ "version": "0.0.3"
+}
