@@ -1,0 +1,52 @@
+# .github/workflows/sync.yml of the mirror repositories QudsLab/tinyssl-php and QudsLab/commonssl-php (kept here, copied
+# there). Packagist needs composer.json at the root of a repository, and the package carries the native libraries, which
+# are not kept in QudsLab/NextSSL. Every six hours the newest release's <product>-php-<version>.tar.gz is unpacked and tagged.
+name: sync
+
+on:
+  schedule:
+    - cron: '27 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Copy the newest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          p="${REPO_NAME%-php}"
+          case "$p" in tinyssl | commonssl) ;; *) echo "::error::unexpected repository $REPO_NAME"; exit 1 ;; esac
+          # the three products have one version: NextSSL's newest release names it
+          tag=$(gh api repos/QudsLab/NextSSL/releases/latest --jq .tag_name)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::unexpected release tag '$tag'"; exit 1; }
+          if git rev-parse -q --verify "refs/tags/$tag" > /dev/null; then echo "$tag is here already"; exit 0; fi
+          f="$p-php-${tag#v}.tar.gz"
+          if ! gh release view "$p-$tag" -R QudsLab/NextSSL --json assets --jq '.assets[].name' | grep -qxF "$f"; then
+            echo "::notice::the release $p-$tag has no $f yet"; exit 0
+          fi
+          cd "$RUNNER_TEMP"
+          gh release download "$p-$tag" -R QudsLab/NextSSL -p "$f" -p "$f.sha256"
+          sha256sum -c --strict "$f.sha256"
+          tar -xzf "$f"
+          grep -qF "\"version\": \"${tag#v}\"" "$p/src/abi.json" || { echo "::error::$f is for another version"; exit 1; }
+          cd "$GITHUB_WORKSPACE"
+          find . -mindepth 1 -maxdepth 1 -not -name .git -not -name .github -exec rm -rf {} +
+          cp -R "$RUNNER_TEMP/$p/." .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -q --allow-empty -m "$p for PHP ${tag#v} (from the release $p-$tag of QudsLab/NextSSL)"
+          git tag "$tag"
+          git push -q origin HEAD "refs/tags/$tag"
